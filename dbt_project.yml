@@ -1,0 +1,25 @@
+name: ts_dbt_transformations_demo
+
+config-version: 2
+version: '0.0.1'
+
+# Need to Check With Team To Ensure That Custom Profiles Are Not Supported
+# In order to use this dbt_project, 'fivetran_dbt' needs to be a profile configured in ~/.dbt/profiles.yml
+profile: dbt_production
+
+# Quoting config for Databricks (Unity Catalog)
+# https://docs.getdbt.com/reference/project-configs/quoting
+# All quoting disabled — Databricks is case-insensitive by default
+quoting:
+  database: false
+  schema: false
+  identifier: false
+
+vars:
+
+models:
+  ts_dbt_transformations_demo:
+    bronze_to_silver_models:
+      +schema: silver_schema
+    silver_to_gold_models:
+      +schema: gold_schema

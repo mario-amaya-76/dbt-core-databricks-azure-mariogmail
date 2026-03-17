@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: salesforce
+    schema: mario_salesforce_leads
+    tables:
+      - name: lead
+      - name: opportunityHistory
+      - name: account
+      - name: user
+      - name: fivetran_formula_model
+  - name: shopify
+    tables:
+      - name: ORDER
+        # Removed quoting.identifier — Databricks is case-insensitive by default
+      - name: customer
+  - name: mario_google_analytics_4
+    # database removed — configure the Databricks Unity Catalog in profiles.yml instead
+    tables:
+      - name: custom_metrics
+
